@@ -1,0 +1,21 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+#master {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 0;
+    margin: 0 auto;
+}
+
+container {
+    display: flex;
+}
+
+div {
+    /* border: 1px solid purple; */
+}
