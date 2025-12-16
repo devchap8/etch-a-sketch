@@ -11,7 +11,7 @@ function makeHeader() {
     headerButton.style.height = `${headerSize / 2}px`
 }
 
-function getRow(gridSize) {
+function getRow() {
     const container = document.createElement("container");
 
     for (let i = 0; i < gridSize; i++) {
@@ -44,10 +44,10 @@ function draw() {
     }
 }
 
-function makeGrid(gridSize) {
+function makeGrid() {
     makeMaster();
     for (let i = 0; i < gridSize; i++) {
-        row = getRow(gridSize);
+        row = getRow();
         master.appendChild(row)
     }
     draw();
@@ -63,11 +63,11 @@ function newGrid() {
     else if (gridSize < 1) {
         gridSize = 1;
     }
-    makeGrid(gridSize);
+    makeGrid();
 }
 
 // New Grid Button
 const newGridButton = document.querySelector(".newGrid");
 newGridButton.addEventListener("click", newGrid);
 
-makeGrid(gridSize);
+makeGrid();
