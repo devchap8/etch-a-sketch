@@ -1,4 +1,14 @@
-masterBorderSize = 5
+const masterBorderSize = 5;
+const headerSize = 50;
+makeHeader();
+
+function makeHeader() {
+    header = document.querySelector(".header");
+    header.style.height = `${headerSize}px`;
+
+    headerButton = document.querySelector(".headerButton");
+    headerButton.style.height = `${headerSize / 2}px`
+}
 
 function getRow(gridSize) {
     const container = document.createElement("container");
@@ -6,7 +16,8 @@ function getRow(gridSize) {
     for (let i = 0; i < gridSize; i++) {
         const div = document.createElement("div");
         div.classList.add("gridPixel");
-        const boxSize = (window.innerHeight / gridSize) - (masterBorderSize / gridSize);
+        const boxSize = (window.innerHeight / gridSize) - (masterBorderSize / gridSize)
+        - (headerSize / gridSize);
         div.style.width = `${boxSize}px`;
         div.style.height = `${boxSize}px`
         container.appendChild(div);
@@ -16,8 +27,8 @@ function getRow(gridSize) {
 
 function makeMaster() {
     const master = document.getElementById("master");
-    master.style.maxWidth = `${window.innerHeight}px`;
-    master.style.maxHeight = `${window.innerHeight}px`;
+    master.style.maxWidth = `${window.innerHeight - headerSize}px`;
+    master.style.maxHeight = `${window.innerHeight - headerSize}px`;
     master.style.border = `${masterBorderSize}px solid black`
 }
 

@@ -4,6 +4,17 @@
     box-sizing: border-box;
 }
 
+.header {
+    background-color: coral;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* .header button {
+    height: 25px;
+} */
+
 #master {
     display: flex;
     flex-direction: column;
@@ -16,6 +27,6 @@ container {
     display: flex;
 }
 
-div {
-    /* border: 1px solid purple; */
-}
+/* .gridPixel {
+    border: 1px solid purple;
+} */
