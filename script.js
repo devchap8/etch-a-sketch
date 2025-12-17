@@ -4,11 +4,13 @@ let gridSize = 32;
 makeHeader();
 
 function makeHeader() {
-    header = document.querySelector(".header");
+    const header = document.querySelector(".header");
     header.style.height = `${headerSize}px`;
 
-    headerButton = document.querySelector(".headerButton");
-    headerButton.style.height = `${headerSize / 2}px`
+    const headerButtons = document.querySelectorAll(".headerButton");
+    for (const headerButton of headerButtons) {
+        headerButton.style.height = `${headerSize / 2}px`;
+    }
 }
 
 function getRow() {
@@ -54,8 +56,6 @@ function makeGrid() {
 }
 
 function newGrid() {
-    const master = document.getElementById("master");
-    master.textContent = "";
     gridSize = parseInt(prompt("New Grid Size? (Max 128)"));
     if (gridSize > 128) {
         gridSize = 128;
@@ -63,11 +63,19 @@ function newGrid() {
     else if (gridSize < 1) {
         gridSize = 1;
     }
+    clearGrid();
+}
+
+function clearGrid() {
+    const master = document.getElementById("master");
+    master.textContent = "";
     makeGrid();
 }
 
-// New Grid Button
 const newGridButton = document.querySelector(".newGrid");
 newGridButton.addEventListener("click", newGrid);
+
+const clearGridButton = document.querySelector(".clearGrid");
+clearGridButton.addEventListener("click", clearGrid);
 
 makeGrid();
