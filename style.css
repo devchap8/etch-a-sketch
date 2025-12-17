@@ -11,6 +11,9 @@
     align-items: center;
 }
 
+body {
+    background-color:indianred;
+}
 
 #master {
     display: flex;
@@ -18,6 +21,11 @@
     align-items: center;
     flex: 0;
     margin: 0 auto;
+    background-color: white;
+    border-right: 1px solid indianred;
+    /* this border fixes a glitch where on screen widths of an odd numbered
+    pixel size, there was 1 pixel of whitespace on the right of the canvas 
+    on certain canvas sizes */
 }
 
 container {

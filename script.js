@@ -1,6 +1,8 @@
 const masterBorderSize = 5;
 const headerSize = 50;
 let gridSize = 32;
+let masterSize = window.innerHeight - headerSize
+let pixelColor = "rgb(0, 0, 0)";
 makeHeader();
 
 function makeHeader() {
@@ -19,8 +21,7 @@ function getRow() {
     for (let i = 0; i < gridSize; i++) {
         const div = document.createElement("div");
         div.classList.add("gridPixel");
-        const boxSize = (window.innerHeight / gridSize) - (masterBorderSize / gridSize)
-        - (headerSize / gridSize);
+        let boxSize = masterSize / gridSize;
         div.style.width = `${boxSize}px`;
         div.style.height = `${boxSize}px`
         container.appendChild(div);
@@ -34,14 +35,13 @@ function makeMaster() {
     master.style.maxHeight = `${window.innerHeight - headerSize}px`;
     master.style.minWidth = `${window.innerHeight - headerSize}px`;
     master.style.minHeight = `${window.innerHeight - headerSize}px`;
-    master.style.border = `${masterBorderSize}px solid black`
 }
 
 function draw() {
     const pixels = document.querySelectorAll(".gridPixel");
     for (let pixel of pixels) {
         pixel.addEventListener("mouseover", (event) => {
-            event.target.style.background = "black";
+            event.target.style.background = `${pixelColor}`;
         })
     }
 }
@@ -72,10 +72,17 @@ function clearGrid() {
     makeGrid();
 }
 
+function changeColor() {
+    pixelColor = colorSelect.value;
+}
+
 const newGridButton = document.querySelector(".newGrid");
 newGridButton.addEventListener("click", newGrid);
 
 const clearGridButton = document.querySelector(".clearGrid");
 clearGridButton.addEventListener("click", clearGrid);
+
+const colorSelect = document.getElementById("colorSelect");
+colorSelect.addEventListener("change", changeColor);
 
 makeGrid();
