@@ -15,10 +15,6 @@ body {
     background-color:indianred;
 }
 
-/* .headerButton {
-    padding: 15px;
-} */
-
 #master {
     display: flex;
     flex-direction: column;
