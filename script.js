@@ -1,8 +1,10 @@
 const masterBorderSize = 5;
 const headerSize = 50;
 let gridSize = 32;
-let masterSize = window.innerHeight - headerSize
+let masterSize = window.innerHeight - headerSize;
 let pixelColor = "rgb(0, 0, 0)";
+let opacitySquareCount = 0;
+let maxOpacitySquareCount = 10;
 
 function makeHeader() {
     const header = document.querySelector(".header");
@@ -122,6 +124,23 @@ function removeRandomizeEveryPixel() {
     for (let pixel of pixels) {
         pixel.removeEventListener("mouseover", addPixelEventListeners)
     }
+}
+
+const progressiveDarkening = document.querySelector(".progressiveDarkening");
+progressiveDarkening.addEventListener("click", progressivelyDarken);
+
+function progressivelyDarken() {
+    opacitySquareCount = 0;
+    maxOpacitySquareCount = prompt("How many squares until full opacity?");
+    const pixels = document.querySelectorAll(".gridPixel");
+    for (let pixel of pixels) {
+        pixel.addEventListener("mouseover", changePixelOpacity);
+    }
+}
+
+function changePixelOpacity(event) {
+    opacitySquareCount++;
+    event.target.style.opacity = opacitySquareCount / maxOpacitySquareCount;
 }
 
 makeHeader();
